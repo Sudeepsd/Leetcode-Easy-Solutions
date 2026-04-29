@@ -1,0 +1,22 @@
+class Solution {
+public:
+    vector<int> buildArray(vector<int>& nums) {
+        const int n = nums.size();
+
+        for (int i = 0; i < n; ++i) {
+            nums[i] += n * (nums[nums[i]] % n);
+        }
+
+        for (int i = 0; i < n; ++i) {
+            nums[i] /= n;
+        }
+
+        return nums;
+    }
+};
+
+// Transform the array by encoding both the old value and new value using
+// arr[i] = old + n * new. Use % n to extract old value, / n to extract new value
+
+// time: O(n)
+// space: O(1)

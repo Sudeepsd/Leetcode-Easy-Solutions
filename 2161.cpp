@@ -1,0 +1,26 @@
+class Solution {
+public:
+    vector<int> pivotArray(vector<int>& nums, int pivot) {
+        const int n = nums.size();
+
+        vector<int> ans;
+        ans.reserve(n);
+
+        for (int x : nums) {
+            if (x < pivot)
+                ans.push_back(x);
+        }
+        for (int x : nums) {
+            if (x == pivot)
+                ans.push_back(x);
+        }
+        for (int x : nums) {
+            if (x > pivot)
+                ans.push_back(x);
+        }
+
+        return ans;
+    }
+};
+
+// Collect all elements < pivot, then == pivot, then > pivot.
